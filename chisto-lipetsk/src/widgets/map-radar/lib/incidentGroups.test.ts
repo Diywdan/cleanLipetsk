@@ -20,4 +20,8 @@ describe('map incident groups', () => {
     expect(groupMapIncidents(rows, ([x, y]) => ({ x: x * 10, y }), 24)
       .map(g => g.incidents.map(i => i.id))).toEqual([['a', 'b', 'c'], ['d']]);
   });
+  it('groups close markers across a grid boundary', () => {
+    const rows = [incident('left', 23), incident('right', 26)];
+    expect(groupMapIncidents(rows, project, 24)).toHaveLength(1);
+  });
 });
